@@ -1,4 +1,5 @@
-﻿using NUnit.Framework;
+﻿using Microsoft.VisualBasic;
+using NUnit.Framework;
 using System.Text.Json;
 using TodoManager_ThreeLayer_Final;
 
@@ -41,10 +42,22 @@ namespace TodoManager.Test
             //Assert
             Assert.That(todo, Is.Not.Null);
             Assert.That(todo!.IsCompleted, Is.EqualTo(expectedStatus));
-            Assert.That(todo.DueDate, Is.EqualTo(dueDate)); 
+            Assert.That(todo.DueDate, Is.EqualTo(dueDate));
 
 
 
+
+        }
+        [TestCase("")]
+        [TestCase(" ")]
+        [TestCase(" A ")]
+        [TestCase("Ab")]
+
+        public void Title_WhenInvalid_ThrowArgumentException(string title)
+        {
+            TodoItem todo = new TodoItem(1, "Учебна Задача", "", DateTime.Today);
+
+            Assert.Throws<ArgumentException>(()=> todo.Title = title);
         }
     }
 }

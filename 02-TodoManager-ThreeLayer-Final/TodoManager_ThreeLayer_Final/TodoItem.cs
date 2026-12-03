@@ -37,6 +37,16 @@ namespace TodoManager_ThreeLayer_Final
                 isCompleted = value;
             }
         }
+        [JsonIgnore]
+        public string Status
+        {
+            get
+            {
+                if (isCompleted) return "Завършена";
+                else if (DueDate.Date < DateTime.Today) return "Пресрочена";
+                else return "Незавършена";
+            }
+        }
 
         [JsonConstructor]
         public TodoItem(int id, string title, string description, DateTime dueDate, bool isCompleted)
@@ -44,11 +54,14 @@ namespace TodoManager_ThreeLayer_Final
             if (id <= 0)
                 throw new ArgumentOutOfRangeException(nameof(id), "Id трябва да е положително число");
 
+            if (dueDate.Date > DateTime.Today)
+                throw new ArgumentException("Крайната дата не трябва да е в миналото");
+
             Id = id;
             Title = title;
             Description = description;
             DueDate = dueDate;
-            IsCompleted = isCompleted;
+            IsCompleted = false;
 
         }
 
@@ -76,6 +89,8 @@ namespace TodoManager_ThreeLayer_Final
 
             isCompleted = true;
         }
+
+
 
         public override string ToString()
         {
