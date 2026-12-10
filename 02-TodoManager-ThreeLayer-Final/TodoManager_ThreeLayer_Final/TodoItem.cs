@@ -54,14 +54,12 @@ namespace TodoManager_ThreeLayer_Final
             if (id <= 0)
                 throw new ArgumentOutOfRangeException(nameof(id), "Id трябва да е положително число");
 
-            if (dueDate.Date > DateTime.Today)
-                throw new ArgumentException("Крайната дата не трябва да е в миналото");
 
             Id = id;
             Title = title;
             Description = description;
             DueDate = dueDate;
-            IsCompleted = false;
+            IsCompleted = isCompleted;
 
         }
 
@@ -94,9 +92,9 @@ namespace TodoManager_ThreeLayer_Final
 
         public override string ToString()
         {
-            var status = IsCompleted ? "Завършена" : "Незавършена";
+//var status = IsCompleted ? "Завършена" : "Незавършена";
 
-            return $"{Id}. {Title} | {Description} | {DueDate:d} | {status}";
+            return $"{Id}. {Title} | {Description} | {DueDate:d} | {Status}";
         }
     }
 }

@@ -8,6 +8,13 @@ namespace TodoManager.Test
     [TestFixture]
     internal class TodoManagerTest
     {
+        private TodoItem todo;
+
+        [SetUp]
+        public void SetUp()
+        {
+            todo = new TodoItem(1, "Учебна задача", "", DateTime.Today);
+        }
 
         [TestCase(-1, true, true)]
         [TestCase(-1, false, false)]
@@ -59,5 +66,29 @@ namespace TodoManager.Test
 
             Assert.Throws<ArgumentException>(()=> todo.Title = title);
         }
+
+        [TestCase(-1)]
+        [TestCase(0)]
+        [TestCase(-10)]
+        public void Id_WhenInvalid_ThrowArgumentException(int id)
+        {
+            Assert.Throws<ArgumentOutOfRangeException>(
+            () =>
+            {
+                new TodoItem(id, "Учебна задача", "", DateTime.Today);
+            }
+            
+            );
+
+
+        }
+
+        [Test]
+        public void Completed_WhenActive_MarksAsCompleted()
+        {
+            todo.Completed();
+            Assert.That(todo.IsCompleted, Is.True);
+        }
+        
     }
 }
