@@ -1,0 +1,48 @@
+static bool TryReadPositiveDecimal(string text, out decimal value)
+{
+
+    if (!decimal.TryParse(text, out value))
+    {
+        return false;
+    }
+
+    if (value > 0)
+    {
+        return true;
+    }
+    else
+    {
+        return false;
+    }
+
+}
+
+
+
+
+
+
+static void Main(string[] args)
+    {
+
+        Console.Write("Въведете количество: ");
+        string quantityText = Console.ReadLine() ?? "";
+
+        Console.Write("Въведете единична цена: ");
+        string priceText = Console.ReadLine() ?? "";
+
+        if (!TryReadPositiveDecimal(quantityText, out decimal quantity))
+        {
+            Console.WriteLine("Невалидно количество.");
+            return;
+        }
+        if (!TryReadPositiveDecimal(priceText, out decimal price))
+        {
+            Console.WriteLine("Невалидна цена.");
+            return;
+        }
+
+        decimal total = quantity * price;
+        Console.WriteLine($"Сума: {total:F2}");
+    }
+}
